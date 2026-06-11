@@ -98,6 +98,37 @@ test.describe("Gloamward smoke", () => {
     expect(errors).toEqual([]);
   });
 
+  test("assigning a worker keeps the game responsive and reflects the new state", async ({ page }) => {
+    const errors = watchConsole(page);
+    await newGameSkipTutorial(page);
+    await page.click("#dbg-grant");
+    await page.click("#tab-roster");
+    await page.click("#recruit-worker");
+    await expect(page.locator(".member-row")).toHaveCount(1);
+
+    // Counter to ensure the rAF loop keeps running across the change event.
+    await page.evaluate(() => {
+      (window as any).__frameCounter = 0;
+      const orig = (window as any).requestAnimationFrame;
+      (window as any).requestAnimationFrame = function (cb: any) {
+        (window as any).__frameCounter++;
+        return orig.call(window, cb);
+      };
+    });
+
+    // Change the assignment through the dropdown.
+    await page.locator(".member-row select").selectOption("lumbercamp");
+
+    // The panel must reflect the new assignment, not stay stale.
+    await expect(page.locator(".member-row")).toContainText("at Lumber Camp");
+
+    // The frame loop must still be ticking.
+    await page.waitForTimeout(1500);
+    const frames = await page.evaluate(() => (window as any).__frameCounter);
+    expect(frames, "rAF loop should keep running after an assign").toBeGreaterThan(30);
+    expect(errors, "No console errors during assign").toEqual([]);
+  });
+
   test("panels render: roster, expeditions, map; recruiting and assigning works", async ({ page }) => {
     const errors = watchConsole(page);
     await newGameSkipTutorial(page);

@@ -219,7 +219,28 @@ function renderRoster(host: UIHost, root: HTMLElement): void {
         if (m.assignedTo === fid) opt.selected = true;
         sel.append(opt);
       }
-      sel.addEventListener("change", () => host.assign(m.id, (sel.value || null) as FacilityId | null));
+      sel.addEventListener("change", () => {
+        const focus = { memberId: m.id, value: sel.value };
+        host.assign(m.id, (sel.value || null) as FacilityId | null);
+        // Defer the refresh so the select element survives until the
+        // change event has fully bubbled — otherwise it gets yanked out
+        // of the DOM mid-event, focus is lost, and the UI looks frozen
+        // until the next frame. After the refresh, restore the focus.
+        host.panelMemory._rosterFocus = focus;
+        setTimeout(() => {
+          const pending = host.panelMemory._rosterFocus as { memberId: number; value: string } | undefined;
+          host.refresh();
+          if (pending) {
+            const target = document.querySelector(`select[data-member-id="${pending.memberId}"]`) as HTMLSelectElement | null;
+            if (target) {
+              target.value = pending.value;
+              target.focus();
+            }
+            delete host.panelMemory._rosterFocus;
+          }
+        }, 0);
+      });
+      sel.dataset.memberId = String(m.id);
       card.append(sel);
     }
     root.append(card);
