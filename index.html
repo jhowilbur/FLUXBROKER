@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gloamward — Idle Guild Adventure</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="screen-title">
+        <div id="title-logo">
+          <canvas id="title-canvas" width="320" height="100" style="width:640px;height:200px"></canvas>
+          <h1>GLOAMWARD</h1>
+          <div class="tagline">Build your guild. Send heroes into the twilight.</div>
+        </div>
+        <div id="title-menu"></div>
+        <div id="title-foot">v0.2.0 · an idle guild adventure · progress saves locally in your browser</div>
+      </div>
+
+      <div id="screen-game">
+        <div id="topbar"></div>
+        <div id="main">
+          <div id="village-wrap">
+            <div id="quick-actions"></div>
+            <div id="buff-row"></div>
+            <div id="village-holder"><canvas id="village"></canvas></div>
+            <div id="offer-banner"></div>
+            <div id="village-bottom">
+              <div id="milestone-bar"></div>
+              <div id="alerts"></div>
+            </div>
+          </div>
+          <div id="side">
+            <div id="tabs"></div>
+            <div id="panel"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toasts"></div>
+    <div id="modal-root"></div>
+    <div id="mission-overlay">
+      <canvas id="mission-canvas" style="width:960px;height:540px"></canvas>
+      <div class="dim">WASD move · mouse aim · click/SPACE act · SHIFT dash · E interact · ESC leave safely</div>
+    </div>
+    <div id="debug-panel"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "gloamward",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "GLOAMWARD: Idle Guild Adventure - browser-playable idle fantasy guild management MVP (provisional working title)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^25.9.3",
+    "typescript": "^5.7.0",
+    "vite": "^7.1.0",
+    "vitest": "^3.2.0"
+  }
+}
